@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -74,14 +75,19 @@
       button.addEventListener("click", () => {
         buttons.forEach((item) => item.classList.remove("selected"));
         button.classList.add("selected");
-        selected = button.textContent.replace(/^[^ ]+\\s*/, "").trim();
+
+        // Удаляем эмодзи в начале предложения
+        selected = button.textContent.replace(/^[^ ]+\s*/, "").trim();
+
         sendButton.disabled = false;
+        sendButton.textContent = "Передать решение";
         note.textContent = "";
       });
     });
 
     sendButton.addEventListener("click", async () => {
       if (!selected) return;
+
       sendButton.disabled = true;
       sendButton.textContent = "Отправляем...";
       note.textContent = "";
@@ -92,11 +98,16 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ choice: selected })
         });
+
         const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.message || "Ошибка отправки");
+
+        if (!response.ok || !result.ok) {
+          throw new Error(result.message || "Ошибка отправки");
+        }
 
         note.textContent = "Ваше решение передано верному Владушке. Благодарим, госпожа Мария! ♡";
         sendButton.textContent = "Решение передано";
+
       } catch (error) {
         note.textContent = error.message || "Не получилось отправить. Попробуйте ещё раз.";
         sendButton.disabled = false;
@@ -106,3 +117,5 @@
   </script>
 </body>
 </html>
+
+
