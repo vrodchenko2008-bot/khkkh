@@ -1,0 +1,13 @@
+{
+  "name": "maria-choice-telegram-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small choice page that sends the selected option to a Telegram bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
