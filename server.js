@@ -24,16 +24,18 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// Все поля новой анкеты
+// Все поля анкеты, включая выбранные дату и время
 const fields = [
   ["Способ связи", "call_app"],
   ["Кто звонит", "caller"],
   ["Когда звонить", "call_time"],
+  ["Дата и время звонка", "call_datetime"],
   ["Как быть рядом", "support"],
   ["Как помочь", "support_details"],
   ["Желание", "wish"],
   ["Чем заняться", "activity"],
   ["Свой вариант занятия", "activity_other"],
+  ["Дата и время занятий", "activity_schedule"],
   ["Нужна помощь", "help"],
   ["Что хочется попробовать", "new_thing"],
   ["Сообщение Владушке", "share"]
@@ -137,4 +139,3 @@ app.post("/api/choice", async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`);
 });
-
