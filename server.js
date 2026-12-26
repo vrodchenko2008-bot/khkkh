@@ -1,4 +1,3 @@
-
 const express = require("express");
 const path = require("path");
 
@@ -11,6 +10,7 @@ app.use((req, res, next) => {
     "Access-Control-Allow-Origin",
     "https://vrodchenko2008-bot.github.io"
   );
+
   res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.header("Access-Control-Allow-Headers", "Content-Type");
 
@@ -24,20 +24,25 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// Все поля анкеты, включая выбранные дату и время
+// Поля анкеты
 const fields = [
   ["Способ связи", "call_app"],
   ["Кто звонит", "caller"],
-  ["Когда звонить", "call_time"],
-  ["Дата и время звонка", "call_datetime"],
+  ["Когда можно звонить", "call_time"],
+  ["Удобное время для звонка", "call_period"],
+
   ["Как быть рядом", "support"],
   ["Как помочь", "support_details"],
+
   ["Желание", "wish"],
-  ["Чем заняться", "activity"],
+
+  ["Выбранные занятия", "activity"],
   ["Свой вариант занятия", "activity_other"],
-  ["Дата и время занятий", "activity_schedule"],
+  ["Удобное время для занятий", "activity_schedule"],
+
   ["Нужна помощь", "help"],
   ["Что хочется попробовать", "new_thing"],
+
   ["Сообщение Владушке", "share"]
 ];
 
@@ -48,7 +53,7 @@ function clean(value) {
       .filter(item => typeof item === "string")
       .map(item => item.trim())
       .filter(Boolean)
-      .join(", ");
+      .join("\n");
   }
 
   return typeof value === "string"
@@ -135,7 +140,7 @@ app.post("/api/choice", async (req, res) => {
   }
 });
 
-// Запускаем сервер ОДИН раз
+// Запускаем сервер
 app.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`);
 });
